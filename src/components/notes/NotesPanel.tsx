@@ -1,9 +1,10 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import { format } from 'date-fns';
 import { Note, DateRange } from '@/types';
 import NoteItem from './NoteItem';
+import { toDateKey } from '@/utils/dateKey';
 import { Plus, StickyNote, CalendarDays } from 'lucide-react';
 
 interface NotesPanelProps {
@@ -29,7 +30,7 @@ export default function NotesPanel({
   const [activeTab, setActiveTab] = useState<NoteTab>('range');
 
   const dateKey = dateRange.start
-    ? dateRange.start.toISOString().split('T')[0]
+    ? toDateKey(dateRange.start)
     : null;
 
   const rangeLabel = dateRange.start

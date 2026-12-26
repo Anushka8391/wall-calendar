@@ -1,5 +1,6 @@
 import { Note } from '../../types';
 import { format } from 'date-fns';
+import { fromDateKey } from '../../utils/dateKey';
 
 interface NoteItemProps {
   note: Note;
@@ -8,7 +9,7 @@ interface NoteItemProps {
 
 export default function NoteItem({ note, onDelete }: NoteItemProps) {
   const createdAt = format(new Date(note.createdAt), 'MMM d, h:mm a');
-  const noteLabel = note.date ? format(new Date(note.date), 'MMM d') : 'General';
+  const noteLabel = note.date ? format(fromDateKey(note.date), 'MMM d') : 'General';
 
   return (
     <div className="group rounded-2xl border border-gray-100 bg-white p-3 shadow-sm transition-shadow duration-150 hover:shadow-md">

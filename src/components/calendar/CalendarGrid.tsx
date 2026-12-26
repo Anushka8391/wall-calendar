@@ -1,7 +1,8 @@
 import { isSameDay, isWithinInterval } from 'date-fns';
-import { getCalendarDays, isCurrentMonth } from '@/utils/calendar';
+import { getCalendarDays, isCurrentMonth, isDayToday } from '@/utils/calendar';
 import { DateRange, DayCellState } from '@/types';
 import DayCell from './DayCell';
+import { toDateKey } from '@/utils/dateKey';
 
 interface CalendarGridProps {
   currentMonth: Date;
@@ -9,14 +10,6 @@ interface CalendarGridProps {
   onDayClick: (day: Date) => void;
   noteDates: string[];
 }
-
-// ✅ IST FIX FUNCTION
-function getISTToday() {
-  return new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" })
-  );
-}
-
 
 function getDayCellState(
   day: Date,
@@ -33,9 +26,7 @@ function getDayCellState(
 
   if (start && end && isWithinInterval(day, { start, end })) return 'in-range';
 
-  const today = getISTToday();
-
-  if (isSameDay(day, today)) return 'today';
+  if (isDayToday(day)) return 'today';
 
   return 'default';
 }
@@ -55,9 +46,7 @@ export default function CalendarGrid({
 
         const state = getDayCellState(day, currentMonth, dateRange);
 
-        const hasNote = noteDates.includes(
-          day.toISOString().split('T')[0]
-        );
+        const hasNote = noteDates.includes(toDateKey(day));
 
         return (
           <DayCell

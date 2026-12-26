@@ -1,34 +1,35 @@
 import { useState, useEffect } from 'react';
 import { Note } from '../types';
-
-const STORAGE_KEY = 'wall-calendar-notes';
+import { loadNotes, STORAGE_KEY } from '../utils/noteStorage';
 
 function generateId(): string {
   return `note-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 }
 
-function getStoredNotes(): Note[] {
-  if (typeof window === 'undefined') return [];
-
-  try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  } catch {
-    console.warn('Error loading notes');
-    return [];
-  }
-}
-
 export function useNotes() {
-  const [notes, setNotes] = useState<Note[]>(getStoredNotes);
+  // Start empty so the server-rendered HTML matches the first client render;
+  // localStorage is read after mount, and nothing is written until then.
+  const [notes, setNotes] = useState<Note[]>([]);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    try {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setNotes(loadNotes(window.localStorage));
+    } catch {
+      console.warn('Error loading notes');
+    }
+    setLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
     } catch {
       console.warn('Error saving notes');
     }
-  }, [notes]);
+  }, [notes, loaded]);
 
   function addNote(text: string, date: string | null) {
     if (!text.trim()) return;

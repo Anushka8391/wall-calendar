@@ -91,7 +91,7 @@ export default function Home() {
                     <p className="text-xs text-blue-700">
                       {format(dateRange.start, 'MMM d, yyyy')}
                     </p>
-                    <button onClick={clearRange}>✕</button>
+                    <button onClick={clearRange} aria-label="Clear selected dates">✕</button>
                   </div>
                 </motion.div>
               )}

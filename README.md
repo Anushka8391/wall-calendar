@@ -1,33 +1,36 @@
 # Interactive Wall Calendar
 
-A premium interactive calendar component built using Next.js, Tailwind CSS, and modern UI practices.
+A wall-calendar component built with Next.js, TypeScript and Tailwind CSS.
 
-## 🚀 Features
-- Month navigation with smooth animations
-- Date selection and range selection
-- Notes panel for adding daily notes
-- Dynamic background images per month
-- Responsive and clean UI
+**Live demo:** https://wall-calendar-beta-sooty.vercel.app/
 
-## 🛠 Tech Stack
-- Next.js 14
-- Tailwind CSS
-- TypeScript
-- Framer Motion
+## Features
 
-- ## 💡 Highlights
-- Built with scalable component architecture
-- Optimized UI/UX with smooth animations
-- Clean code structure for maintainability
+- Month and year navigation with slide animations
+- Single-date and date-range selection
+- Notes attached to a date (the start of a range), plus general notes
+- A different header photo for each month (Unsplash)
+- Notes saved in the browser with `localStorage`
 
-## 🌐 Live Demo
-https://wall-calendar-beta-sooty.vercel.app/
+## Tech stack
 
-## 📂 Project Setup
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Framer Motion, date-fns
+
+## Run locally
+
 ```bash
 npm install
 npm run dev
-## 📸 Preview
-![Calendar UI](public/preview.png)
+```
 
+## Checks
 
+```bash
+npm test
+npm run lint
+npm run build
+```
+
+## Limitations
+
+- There is no backend: notes stay in one browser and are not synced.
